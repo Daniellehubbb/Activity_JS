@@ -7,3 +7,21 @@ const movies = [
 ];
 
 // Start coding here...
+// Task 1
+const topRatedMovies = movies.filter(movie => movie.rating >= 8);
+
+// Task 2
+const movieTitles = topRatedMovies.map(
+  movie => `${movie.title} (${movie.genre}) - ${movie.rating} ⭐`
+);
+
+document.getElementById("movie-items").innerHTML =
+  movieTitles.map(title => `<li>${title}</li>`).join("");
+
+// Task 3
+function recommend(movie, minRating = 8) {
+  return movie.rating >= minRating;
+}
+
+document.getElementById("frozen-result").textContent = recommend(movies[1]);
+document.getElementById("interstellar-result").textContent = recommend(movies[3]);
